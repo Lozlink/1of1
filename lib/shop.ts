@@ -1,6 +1,6 @@
 /**
  * Everything the site says about the shop lives here.
- * Empty `hours`, empty `services` and a null `bookingUrl` keep those parts off the page.
+ * Empty `hours` and empty `services` keep those parts off the page.
  */
 
 export type DayName =
@@ -36,6 +36,8 @@ export type GrandOpening = {
 
 export type Shop = {
   name: string;
+  /** IANA zone the shop trades in. Booking times are shown in it. */
+  timeZone: string;
   /** One entry per line of the headline. */
   slogan: string[];
   intro: string;
@@ -57,6 +59,7 @@ export type Shop = {
 
 export const shop: Shop = {
   name: "1OF1 Barbers",
+  timeZone: "Australia/Sydney",
   slogan: ["One of one.", "Never one of many."],
   intro: "A new barbershop on Polding Street, Fairfield Heights.",
   phone: { display: "0450 980 063", e164: "+61450980063" },
@@ -71,7 +74,8 @@ export const shop: Shop = {
   socials: { instagram: "1of1_barbers", tiktok: "1of1barbers" },
 
   // Still to come from the owner.
-  bookingUrl: null, // e.g. the Square Appointments booking page
+  // Square's hosted booking page. Only used while the Square API keys aren't set (see README, Online booking).
+  bookingUrl: null,
   hours: [], // e.g. { day: "Monday", open: "09:00", close: "18:00" }, { day: "Tuesday", closed: true }
   services: [], // e.g. { name: "Skin fade", price: "$45" }
 

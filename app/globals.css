@@ -9,6 +9,8 @@
   --color-gunmetal: #25282d;
   --color-gold: #e0ae4a;
   --color-gold-deep: #9a6a1c;
+  /* Form errors only. Warm, so it sits with the gold rather than fighting it. */
+  --color-ember: #f08a76;
 
   --text-slogan: clamp(2.9rem, 6.4vw, 5.75rem);
   --text-slogan--line-height: 1.02;
@@ -54,10 +56,17 @@
     line-height: 1.5;
   }
 
-  a:focus-visible {
+  a:focus-visible,
+  button:focus-visible {
     outline: 2px solid var(--color-gold);
     outline-offset: 4px;
     border-radius: 2px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
   }
 }
 

@@ -1,10 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Fragment } from "react";
 import logo from "@/assets/logo.png";
-import { ButtonLink } from "@/components/links";
+import { ButtonLink, buttonClass } from "@/components/links";
+import { onlineBookingConfigured } from "@/lib/booking/config";
 import { directionsUrl, shop } from "@/lib/shop";
 
 export function Hero() {
+  const bookOnline = onlineBookingConfigured();
+
   return (
     <div className="mx-auto grid w-full max-w-site items-center gap-1 px-gutter pt-3 pb-[clamp(36px,6vw,88px)] md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-[clamp(16px,3vw,48px)] md:pt-[clamp(28px,5vw,72px)]">
       <div>
@@ -21,10 +25,16 @@ export function Hero() {
         </h1>
         <p className="mt-[clamp(18px,2.4vw,30px)] text-lede text-chrome md:max-w-[30ch]">{shop.intro}</p>
         <div className="mt-[clamp(22px,3vw,36px)] flex flex-wrap gap-3">
-          <ButtonLink variant="plate" href={`tel:${shop.phone.e164}`}>
+          {/* With Square connected, booking is the main action and the call button steps back. */}
+          {bookOnline && (
+            <Link href="/book" className={buttonClass("plate")}>
+              Book a cut
+            </Link>
+          )}
+          <ButtonLink variant={bookOnline ? "outline" : "plate"} href={`tel:${shop.phone.e164}`}>
             Call {shop.phone.display}
           </ButtonLink>
-          {shop.bookingUrl && (
+          {!bookOnline && shop.bookingUrl && (
             <ButtonLink href={shop.bookingUrl} external>
               Book a cut
             </ButtonLink>

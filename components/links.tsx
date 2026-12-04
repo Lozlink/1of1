@@ -18,12 +18,19 @@ const buttonVariants = {
     "border-transparent bg-linear-to-b from-white via-[#dce0e5] to-[#a3aab4] text-black hover:via-[#edeff2] hover:to-[#bfc5cd]",
 };
 
+export type ButtonVariant = keyof typeof buttonVariants;
+
+/** Button look for anything clickable: anchors, next/link and <button>. */
+export function buttonClass(variant: ButtonVariant = "outline", className = ""): string {
+  return `${buttonBase} ${buttonVariants[variant]} ${className}`;
+}
+
 export function ButtonLink({
   variant = "outline",
   className = "",
   ...props
-}: AnchorProps & { variant?: keyof typeof buttonVariants }) {
-  return <a className={`${buttonBase} ${buttonVariants[variant]} ${className}`} {...anchorProps(props)} />;
+}: AnchorProps & { variant?: ButtonVariant }) {
+  return <a className={buttonClass(variant, className)} {...anchorProps(props)} />;
 }
 
 export function TextLink({ className = "", ...props }: AnchorProps) {

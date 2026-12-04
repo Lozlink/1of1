@@ -25,8 +25,12 @@ function calendarStamp(iso: string): string {
   return new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, "");
 }
 
-export function googleCalendarUrl(opening: GrandOpening, title: string, location: string): string {
-  const dates = `${calendarStamp(opening.startsAt)}/${calendarStamp(opening.endsAt)}`;
+export function googleCalendarUrl(
+  event: Pick<GrandOpening, "startsAt" | "endsAt">,
+  title: string,
+  location: string,
+): string {
+  const dates = `${calendarStamp(event.startsAt)}/${calendarStamp(event.endsAt)}`;
   return (
     "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     `&text=${encodeURIComponent(title)}&dates=${dates}&location=${encodeURIComponent(location)}`
