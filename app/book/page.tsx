@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import logo from "@/assets/logo.png";
 import { BarberPole } from "@/components/barber-pole";
 import { BookingFlow } from "@/components/booking/booking-flow";
 import { BookingUnavailable } from "@/components/booking/booking-unavailable";
@@ -33,9 +35,16 @@ export default function BookPage() {
   return (
     <>
       <main className="flex-1">
-        <header className="mx-auto flex w-full max-w-site flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-gutter pt-6 pb-5">
-          <Link href="/" className="didone text-subheading font-semibold">
-            <span className="metal">{shop.name}</span>
+        <header className="mx-auto flex w-full max-w-site flex-wrap items-center justify-between gap-x-8 gap-y-2 px-gutter pt-4 pb-3">
+          {/* Same artwork as the home page, drawn on black: screen blending drops the black. */}
+          <Link href="/" className="block">
+            <Image
+              src={logo}
+              alt={`${shop.name} home`}
+              sizes="120px"
+              loading="eager"
+              className="h-[clamp(56px,7vw,80px)] w-auto mix-blend-screen"
+            />
           </Link>
           <TextLink href={`tel:${shop.phone.e164}`} className="text-base text-chrome">
             {shop.phone.display}
